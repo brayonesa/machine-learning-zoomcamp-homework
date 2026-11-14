@@ -1,6 +1,6 @@
-# Red Wine Quality Prediction Service
+# Red Wine Quality Prediction Service for ML Zoomcamp 2026 Midterm Project
 
-ML Zoomcamp 2026 Midterm Project
+
 A containerized machine learning microservice built with **Scikit-Learn**, **FastAPI**, and **Docker** to predict whether a red wine sample is of **high sensory quality (`quality >= 7`)** based on its physicochemical properties.
 
 ---
