@@ -116,7 +116,8 @@ flowchart LR
 ├── train.py                 # Trains the winning pipeline and exports artifacts + SHA-256 metadata
 ├── predict.py               # Loads model artifacts, handles missing values, defines FastAPI routes
 ├── serve.py                 # Entrypoint that starts the Uvicorn web server
-├── requirements.txt         # Pinned production dependencies
+├── requirements.txt         # Pinned production dependencies (Docker / API serving)
+├── requirements-dev.txt     # Full dependencies to re-run notebook.ipynb and train.py
 ├── Dockerfile               # Container definition for the inference service
 ├── .dockerignore            # Excludes local caches and notebooks from the image
 └── README.md                # Project documentation
@@ -127,19 +128,21 @@ flowchart LR
 ## 7. How to Run Locally & via Docker
 
 ### Option A: Run Locally
-1. **Install dependencies:**
+1. **Install dependencies (for notebook, training, and local API):**
    ```bash
-   pip install -r requirements.txt pandas
+   pip install -r requirements-dev.txt
    ```
 2. **Train the model and generate artifacts** (`pipeline.bin`, `feature_defaults.json`, `model_metadata.json`):
    ```bash
-   python train.py --data path/to/winequality-red.csv
+   python train.py --data winequality-red.csv
    ```
+   *(Note: Pre-trained artifacts are already committed in the repository, so you can skip step 2 and run the API directly).*
 3. **Start the local web service** (listens on `http://localhost:9696`):
    ```bash
    python serve.py
    ```
    Interactive API documentation (Swagger UI) is available at `http://localhost:9696/docs`.
+
 
 ### Option B: Run via Docker
 1. **Ensure model artifacts exist** (run `python train.py` first if `pipeline.bin` has not been generated yet).
