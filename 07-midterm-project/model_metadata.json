@@ -1,0 +1,40 @@
+{
+  "dataset": "winequality-red.csv",
+  "dataset_sha256": "d6a0d9bd24806944818795f22500c46cb6424cbff517aacda36595d3ed9b2daa",
+  "rows": 1359,
+  "features": [
+    "fixed acidity",
+    "volatile acidity",
+    "citric acid",
+    "residual sugar",
+    "chlorides",
+    "free sulfur dioxide",
+    "total sulfur dioxide",
+    "density",
+    "pH",
+    "sulphates",
+    "alcohol"
+  ],
+  "target": "quality >= 7",
+  "model": "Pipeline(HistGradientBoostingClassifier(learning_rate=0.05, max_iter=150, max_leaf_nodes=15, min_samples_leaf=20, class_weight='balanced'))",
+  "test_pr_auc": 0.5214,
+  "test_roc_auc": 0.846,
+  "random_state": 42,
+  "scikit_learn": "1.9.1",
+  "numeric_imputation": "training-set median",
+  "numeric_defaults": {
+    "fixed acidity": 7.9,
+    "volatile acidity": 0.52,
+    "citric acid": 0.26,
+    "residual sugar": 2.2,
+    "chlorides": 0.079,
+    "free sulfur dioxide": 14.0,
+    "total sulfur dioxide": 38.0,
+    "density": 0.9967,
+    "pH": 3.31,
+    "sulphates": 0.62,
+    "alcohol": 10.2
+  },
+  "model_sha256": "61896d212db0584d7f2d98cb544adef5ae592e39b067ec64770113f324587f74",
+  "feature_defaults_sha256": "11372abd9d5ecaa614da59faac61b9307a2318b453e4b2e9df75ac0f41ba7953"
+}
