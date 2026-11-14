@@ -65,6 +65,25 @@ Because premium wines represent a minority of production (~13.5%), the original 
 
 **Selected Production Model:** `HistGradientBoostingClassifier(learning_rate=0.05, max_iter=150, max_leaf_nodes=15, min_samples_leaf=20, class_weight='balanced', random_state=42)`.
 
+### Feature Importance Analysis (Permutation Importance)
+To understand which physicochemical properties drive the winning **HistGradientBoosting** model, permutation importance was computed on the held-out test set measuring the mean drop in **PR-AUC** (`average_precision`) across 15 repeats:
+
+| Rank | Feature | Mean PR-AUC Drop | Std Dev | Enological Interpretation |
+| :---: | :--- | :---: | :---: | :--- |
+| **1** | **`alcohol`** | **0.2173** | 0.0662 | Strongest positive driver of perceived wine body and quality |
+| **2** | **`sulphates`** | **0.1256** | 0.0592 | Key antimicrobial/antioxidant additive linked to higher scores |
+| **3** | **`citric acid`** | **0.0722** | 0.0146 | Contributes freshness and flavor balance |
+| **4** | **`volatile acidity`** | **0.0502** | 0.0490 | High acetic acid levels strongly penalize sensory quality |
+| **5** | `density` | 0.0459 | 0.0370 | Reflects the balance between alcohol and residual sugar |
+| **6** | `residual sugar` | 0.0404 | 0.0187 | Secondary contributor to mouthfeel and sweetness balance |
+| **7** | `total sulfur dioxide` | 0.0371 | 0.0500 | Overall preservation level |
+| **8** | `pH` | 0.0232 | 0.0284 | Minor standalone impact once specific acids are accounted for |
+| **9** | `fixed acidity` | 0.0166 | 0.0337 | Low incremental predictive power |
+| 10 | `free sulfur dioxide` | -0.0075 | 0.0193 | Negligible/noisy impact (within 1 std dev of zero) |
+| 11 | `chlorides` | -0.0338 | 0.0387 | Noisy contribution on the small test split; candidate for pruning |
+
+**Key Takeaway:** Model predictions rely primarily on **`alcohol`**, **`sulphates`**, **`citric acid`**, and **`volatile acidity`**, aligning closely with domain knowledge and EDA correlations.
+
 ---
 
 ## 5. System Architecture (`Data -> Model -> API`)
